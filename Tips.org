@@ -1,0 +1,19 @@
+* Welcome to the org-tree-slide wiki!
+
+** hide emphasis markers when presenting
+
+It was resolved the way to hide emphasis markers in an org tree when enabling org-tree-slide-mode to present ([[https://github.com/takaxp/org-tree-slide/issues/74][#74]])
+
+#+begin_src emacs-lisp
+(defun my-present-start ()
+  (setq org-hide-emphasis-markers t)
+  (font-lock-flush))
+(defun my-present-stop ()
+  (setq org-hide-emphasis-markers nil)
+  (font-lock-flush))
+
+(add-hook 'org-mode-hook #'turn-on-font-lock)
+(add-hook 'org-tree-slide-play-hook #'my-present-start)
+(add-hook 'org-tree-slide-stop-hook #'my-present-stop)
+#+end_src
+
